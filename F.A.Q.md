@@ -13,7 +13,7 @@ A: At the moment we are not sure how functional BlizzCMS will be in the new vers
 **Q: Is the Laravel version abandoned?**
 A: Yes, the laravel version is currently discontinued.
 
-**Q: What PHP extensions are required for 1.0.7? **
+**Q: What PHP extensions are required for 1.0.7?**
 A: curl - gd2 - mbstring - mysqli - openssl - soap - gmp
 
 **Q: What version of PHP Support?**
