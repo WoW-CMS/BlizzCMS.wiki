@@ -1,0 +1,59 @@
+# Welcome to BlizzCMS
+
+If you are reading this guide, it is because you are interested in **using / testing Blizzcms**.
+
+For that, you have to keep in mind a few things. Depending on the version of the operating system you are going to use, some things may change a little bit.
+
+# CMS requirements are simple.
+
+# For Windows
+
+**Do not use WAMP as a web server**. Use [XAMPP](https://www.apachefriends.org/download.html).
+
+(But be careful not to download the one that comes with PHP version 8, because it is not compatible with the CMS.)
+
+Remember that the CMS uses 3 apache modules.
+
+- [x] mod_headers
+- [x] mod_rewrite
+- [x] mod_expires
+
+These can be enabled in the apache configuration file. **(httpd.conf)**
+
+![httpd conf](https://user-images.githubusercontent.com/2810187/141210928-509351aa-ece5-4a98-adda-459b336240ed.png)
+
+**Simply, you must verify that the modules are without the # in front of it.**
+
+For example (mod_rewrite)
+
+![mod_rewrite](https://user-images.githubusercontent.com/2810187/141211412-3d438a04-3e7c-4184-938b-a616a6d04584.png)
+
+It is also likely, that you should enter in the php configuration file **(php.ini)**
+
+![xampp](https://user-images.githubusercontent.com/2810187/141209892-5b503aa3-9cdb-4c0e-b68a-cdba58f315af.png)
+
+You must remove the ; (semicolon) from the above extensions.
+
+**(Remember to have the web server turned off while making modifications to the files.)**
+
+- [x] extension=curl
+- [x] extension=gd2
+- [x] extension=gmp
+- [x] extension=mbstring
+- [x] extension=mysqli
+- [x] extension=openssl
+- [x] extension=soap
+
+![php_extension](https://user-images.githubusercontent.com/2810187/141210427-60a7d16f-460f-4e1f-a081-12fa209e878f.png)
+
+## Linux
+
+In the case of linux, you will have to execute some commands from the terminal.
+
+- First you need to install apache2, and php.
+
+```
+sudo apt install apache2 libapache2-mod-php7.3 php7.3 php7.3-{curl,gd,gmp,mbstring,mysqli,openssl,soap} -y
+```
+
+In it, you will have to enable the modules mentioned in [README.md](https://github.com/WoW-CMS/BlizzCMS/blob/master/README.md)
