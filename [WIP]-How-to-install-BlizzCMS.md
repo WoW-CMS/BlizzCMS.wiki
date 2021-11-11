@@ -56,4 +56,42 @@ In the case of linux, you will have to execute some commands from the terminal.
 sudo apt install apache2 libapache2-mod-php7.3 php7.3 php7.3-{curl,gd,gmp,mbstring,mysqli,openssl,soap} -y
 ```
 
+> **(You can use version 7.3 or 7.4, but do not use php version 8 because it is not compatible.)**
+
+If the installation was successful, your website, by default, is located in `/var/www/html`
+
+You can rename the directory if you want, but by default, apache looks for that folder named `html`.
+
+Now we must start enabling the apache modules.
+
+- [x] mod_headers
+- [x] mod_rewrite
+- [x] mod_expires
+
+```
+a2enmod headers
+```
+
+```
+a2enmod rewrite
+```
+
+```
+a2enmod expires
+```
+
+Then it will ask us to restart the service.
+
+(We have 2 ways to do it)
+
+```
+service apache2 restart
+```
+
+Or
+
+```
+/etc/init.d/apache2 restart
+```
+
 In it, you will have to enable the modules mentioned in [README.md](https://github.com/WoW-CMS/BlizzCMS/blob/master/README.md)
