@@ -94,4 +94,32 @@ Or
 /etc/init.d/apache2 restart
 ```
 
+On linux, by default, `files` have permissions `644`, and `directories` `755`. Normally, people use the `chmod` command to assign permissions `777`, on all cms files, but that could also be solved, changing the owner and group to the user: www-data, which is created during the installation of apache2.
+
+In this step, you can use git, to clone the repository or download the .zip. I prefer to actually clone it. But you must have git installed previously.
+
+- I move to the /var/www/ directory
+
+```
+cd /var/www/
+```
+
+- I delete the default html folder.
+
+```
+rm -rf html
+```
+
+- And then, I clone the master branch of the project, and in doing so, I assign the html name to the folder.
+
+```
+git clone https://github.com/WoW-CMS/BlizzCMS.git --branch master --single-branch html
+```
+
+- Once cloned, I change the owner and the group.
+
+```
+chown www-data:www-data -R html
+```
+
 In it, you will have to enable the modules mentioned in [README.md](https://github.com/WoW-CMS/BlizzCMS/blob/master/README.md)
